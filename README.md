@@ -9,7 +9,7 @@ Inspirado no [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor), m
 No PowerShell, sem precisar de administrador:
 
 ```powershell
-irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1 | iex
+irm https://ndworks.dev/open-hardware-info/install.ps1 | iex
 ```
 
 O mesmo comando atualiza uma instalação existente. O instalador baixa a última release, confere o SHA-256, instala em `%LOCALAPPDATA%\Programs\OpenHardwareInfo`, cria um atalho no menu Iniciar e abre o app.
@@ -17,8 +17,8 @@ O mesmo comando atualiza uma instalação existente. O instalador baixa a últim
 Para instalar uma versão específica ou desinstalar:
 
 ```powershell
-& ([scriptblock]::Create((irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1))) -Version 0.2.0
-& ([scriptblock]::Create((irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1))) -Uninstall
+& ([scriptblock]::Create((irm https://ndworks.dev/open-hardware-info/install.ps1))) -Version 0.2.0
+& ([scriptblock]::Create((irm https://ndworks.dev/open-hardware-info/install.ps1))) -Uninstall
 ```
 
 A desinstalação mantém suas configurações em `%APPDATA%\OpenHardwareInfo`.
@@ -32,8 +32,8 @@ Na primeira instalação, o instalador pergunta se você quer esses componentes.
 Para instalar ou remover pela linha de comando, abra o PowerShell como administrador:
 
 ```powershell
-& ([scriptblock]::Create((irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1))) -InstallCpuTemp
-& ([scriptblock]::Create((irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1))) -UninstallCpuTemp
+& ([scriptblock]::Create((irm https://ndworks.dev/open-hardware-info/install.ps1))) -InstallCpuTemp
+& ([scriptblock]::Create((irm https://ndworks.dev/open-hardware-info/install.ps1))) -UninstallCpuTemp
 ```
 
 Depois de instalar, ative "Temperatura da CPU" nas configurações. A remoção mantém o PawnIO, porque outros programas podem usá-lo; para tirá-lo, use as configurações do Windows. Isso deixa o pacote do driver no sistema: para removê-lo também, encontre o `pawnio.inf` em `pnputil /enum-drivers` e rode `pnputil /delete-driver oemNN.inf` como administrador, usando o nome publicado que aparecer ali.
@@ -47,8 +47,8 @@ A aba Fans das configurações controla os fans de GPUs NVIDIA por uma curva de 
 Na primeira vez, use o link "Instalar" na aba Fans, ou abra o PowerShell como administrador:
 
 ```powershell
-& ([scriptblock]::Create((irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1))) -InstallFanControl
-& ([scriptblock]::Create((irm https://github.com/ndworks-dev/open-hardware-info/releases/latest/download/install.ps1))) -UninstallFanControl
+& ([scriptblock]::Create((irm https://ndworks.dev/open-hardware-info/install.ps1))) -InstallFanControl
+& ([scriptblock]::Create((irm https://ndworks.dev/open-hardware-info/install.ps1))) -UninstallFanControl
 ```
 
 O serviço é o mesmo da temperatura da CPU, então removê-lo desliga os dois recursos.
